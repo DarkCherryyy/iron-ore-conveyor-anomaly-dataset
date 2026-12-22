@@ -8,12 +8,12 @@ This dataset supports frame-level anomaly detection on a laboratory conveyor. Tr
 
 | Directory | Frames | Purpose |
 | --- | ---: | --- |
-| `train/normal/` | 1,496 | Fit the model |
-| `val/normal/` | 251 | Calibrate anomaly score thresholds |
-| `test/normal/` | 251 | Measure false positives |
-| `test/anomaly/` | 252 | Measure true positives and missed anomalies |
+| **train/normal/** | 1,496 | Fit the model |
+| **val/normal/** | 251 | Calibrate anomaly score thresholds |
+| **test/normal/** | 251 | Measure false positives |
+| **test/anomaly/** | 252 | Measure true positives and missed anomalies |
 
-The test set contains 503 frames. All 252 anomalous frames are stored directly in `test/anomaly/`. Each image appears once in the manifest.
+The test set contains 503 frames. All 252 anomalous frames are stored directly in **test/anomaly/**. Each image appears once in the manifest.
 
 ## How the frames were selected
 
@@ -23,21 +23,26 @@ Manual screening yielded 14,560 normal and 5,185 anomalous frames, compared with
 
 | Belt speed | Normal frames | Anomalous frames |
 | --- | --- | --- |
-| Slow | Every 11th | Every 30th |
-| Medium | Every 6th | Every 20th |
-| Fast | Every 5th | Every 15th |
+| **Slow** | Every 11th | Every 30th |
+| **Medium** | Every 6th | Every 20th |
+| **Fast** | Every 5th | Every 15th |
 
 All normal frames from each video belong to one split. Some test anomalies come from videos that also supplied normal training or validation frames. The splits therefore share source videos.
 
 ## Reproducing the split
 
-Use `dataset_manifest.csv` as the file list. To rebuild the subset from Mendeley Data, match each filename in the original **Image-files** directory and copy it to its listed relative path. Preserve the split assignments.
+Use **dataset_manifest.csv** as the file list. To rebuild the subset from Mendeley Data, match each filename in the original **Image-files** directory and copy it to its listed relative path. Preserve the split assignments.
 
-- `path` is relative to the repository root
-- `split` is `train`, `val` or `test`
-- `label` is `normal` or `anomaly`
-- `source_video` and `frame_id` come from the filename `<frame_id>-<source_video>.jpeg`. Use both fields to identify a frame
-- `bytes` is the expected file size
+| Field | Description |
+| --- | --- |
+| **path** | File path relative to the repository root |
+| **split** | Dataset split (**train**, **val** or **test**) |
+| **label** | Frame label (**normal** or **anomaly**) |
+| **source_video** | Identifier of the original video |
+| **frame_id** | Frame number within the source video |
+| **bytes** | Expected file size in bytes |
+
+Each filename follows the pattern **&lt;frame_id&gt;-&lt;source_video&gt;.jpeg**. Use **source_video** and **frame_id** together to identify a frame.
 
 ## Source and attribution
 
