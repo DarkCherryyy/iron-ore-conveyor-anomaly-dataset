@@ -33,13 +33,11 @@ All normal frames from each video belong to one split. Some test anomalies come 
 
 Use `dataset_manifest.csv` as the file list. To rebuild the subset from Mendeley Data, match each filename in the original **Image-files** directory and copy it to its listed relative path. Preserve the split assignments.
 
-- `path` is relative to the repository root.
-- `split` is `train`, `val` or `test`.
-- `label` is `normal` or `anomaly`.
-- `source_video` and `frame_id` come from the filename `<frame_id>-<source_video>.jpeg`. Use both fields to identify a frame.
-- `bytes` is the expected file size.
-
-For each model configuration, compute p80, p85, p90 and p95 from the 251 normal validation scores. Flag a test frame when its score strictly exceeds the corresponding threshold.
+- `path` is relative to the repository root
+- `split` is `train`, `val` or `test`
+- `label` is `normal` or `anomaly`
+- `source_video` and `frame_id` come from the filename `<frame_id>-<source_video>.jpeg`. Use both fields to identify a frame
+- `bytes` is the expected file size
 
 ## Source and attribution
 
